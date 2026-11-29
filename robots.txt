@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://darryldang0522.github.io/unlock-english/sitemap.xml

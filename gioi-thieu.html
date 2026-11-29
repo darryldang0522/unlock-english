@@ -1,15 +1,27 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giới thiệu | Unlock English</title>
-  <meta name="description" content="Giới thiệu về trung tâm, phương pháp học và đội ngũ giảng viên luyện thi DET, TOEIC và giao tiếp.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu | Unlock English</title>
+    <meta name="description" content="Giới thiệu về trung tâm, phương pháp học và đội ngũ giảng viên luyện thi DET, TOEIC và giao tiếp.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://darryldang0522.github.io/unlock-english/gioi-thieu.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unlock English">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Giới thiệu | Unlock English">
+  <meta property="og:description" content="Giới thiệu về trung tâm, phương pháp học và đội ngũ giảng viên luyện thi DET, TOEIC và giao tiếp.">
+  <meta property="og:url" content="https://darryldang0522.github.io/unlock-english/gioi-thieu.html">
+  <meta property="og:image" content="https://darryldang0522.github.io/unlock-english/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
     <div class="progress" id="progress"></div>
@@ -20,9 +32,17 @@
             <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
             <nav class="nav" id="nav">
                 <a href="index.html">Trang chủ</a>
-                <a href="det.html">DET</a>
-                <a href="toeic.html">TOEIC</a>
-                <a href="giao-tiep.html">Giao tiếp</a>
+                <div class="nav-dd">
+                    <a href="index.html#khoa-hoc" class="nav-dd__top">Khóa học</a>
+                    <div class="nav-dd__menu">
+                        <a href="det.html">Duolingo English Test (DET)</a>
+                        <a href="toeic.html">Luyện thi TOEIC</a>
+                        <a href="giao-tiep.html">Tiếng Anh giao tiếp</a>
+                    </div>
+                </div>
+                <a href="hoc-tap.html">Góc học tập</a>
+                <a href="hoi-dap.html">Hỏi đáp</a>
+                <a href="blog.html">Blog</a>
                 <a href="gioi-thieu.html" class="active">Giới thiệu</a>
                 <a href="lien-he.html">Liên hệ</a>
                 <a href="#dang-ky" class="btn btn--small">Đăng ký tư vấn</a>
@@ -153,6 +173,29 @@
             </div>
         </section>
 
+                <section class="section">
+            <div class="container">
+                <div class="section__head">
+                    <h2>Học viên nói gì về chúng tôi</h2>
+                </div>
+                <div class="grid grid--3">
+                    <div class="quote">
+                        <p>“[Nhận xét thật của học viên 1]”</p>
+                        <strong>— [Tên học viên], [Khóa học]</strong>
+                    </div>
+                    <div class="quote">
+                        <p>“[Nhận xét thật của học viên 2]”</p>
+                        <strong>— [Tên học viên], [Khóa học]</strong>
+                    </div>
+                    <div class="quote">
+                        <p>“[Nhận xét thật của học viên 3]”</p>
+                        <strong>— [Tên học viên], [Khóa học]</strong>
+                    </div>
+                </div>
+
+                </div>
+        </section>
+
         <section class="cta" id="dang-ky">
             <div class="container cta__inner">
                 <div class="cta__text">
@@ -167,7 +210,8 @@
                     </label>
                     <label>
                         Số điện thoại / Zalo
-                        <input type="tel" name="sdt" placeholder="09xx xxx xxx" required>
+                        <input type="tel" name="sdt" placeholder="09xx xxx xxx" required
+                               pattern="^(0|\+84)[0-9 .\-]{8,13}$" title="Ví dụ: 0912 345 678">
                     </label>
                     <label>
                         Khóa học quan tâm
@@ -178,7 +222,26 @@
                             <option selected>Chưa biết, cần tư vấn</option>
                         </select>
                     </label>
+                    <label>
+                        Email (không bắt buộc)
+                        <input type="email" name="email" placeholder="ten@gmail.com">
+                    </label>
+                    <label>
+                        Mục tiêu của bạn
+                        <select name="muctieu">
+                            <option>Du học / xét tuyển</option>
+                            <option>Xin việc / thăng tiến</option>
+                            <option>Giao tiếp hằng ngày</option>
+                            <option>Khác</option>
+                        </select>
+                    </label>
+
+                    <label class="dong-y">
+                        <input type="checkbox" name="dongy" required>
+                        <span>Tôi đồng ý để Unlock English liên hệ tư vấn qua thông tin tôi cung cấp, theo <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span>
+                    </label>
                     <button type="submit" class="btn btn--full">Gửi thông tin</button>
+                    <p class="form__note">Thông tin của bạn chỉ dùng để tư vấn khóa học, chúng tôi sẽ không chia sẻ cho bên thứ ba.</p>
                 </form>
             </div>
         </section>
@@ -202,8 +265,12 @@
                 <p><a href="det.html">Khóa DET</a></p>
                 <p><a href="toeic.html">Khóa TOEIC</a></p>
                 <p><a href="giao-tiep.html">Khóa Giao tiếp</a></p>
+                <p><a href="hoc-tap.html">Góc học tập</a></p>
+                <p><a href="hoi-dap.html">Hỏi đáp</a></p>
+                <p><a href="blog.html">Blog</a></p>
                 <p><a href="gioi-thieu.html">Giới thiệu</a></p>
                 <p><a href="lien-he.html">Liên hệ</a></p>
+                <p><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></p>
             </div>
         </div>
         <div class="container footer__note">

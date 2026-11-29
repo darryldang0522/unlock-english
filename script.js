@@ -151,21 +151,19 @@ cacPhan.forEach((p) => quanSatMenu.observe(p));
 
 /* ---------- 4. Slide chứng chỉ chạy ngang liền mạch ---------- */
 
-const dai = document.getElementById('certTrack');
+document.querySelectorAll('.marquee__track').forEach((dai) => {
+    const cacChungChi = Array.from(dai.children);
 
-if (dai) {
-  const cacChungChi = Array.from(dai.children);
+    // Nhân đôi để khi chạy hết nửa dải thì quay lại liền mạch
+    cacChungChi.forEach((el) => {
+        const ban = el.cloneNode(true);
+        ban.setAttribute('aria-hidden', 'true');
+        dai.appendChild(ban);
+    });
 
-  // Nhân đôi toàn bộ chứng chỉ để khi chạy hết nửa dải thì quay lại liền mạch
-  cacChungChi.forEach((el) => {
-    const ban = el.cloneNode(true);
-    ban.setAttribute('aria-hidden', 'true');   // bản sao không cần đọc lại cho người khiếm thị
-    dai.appendChild(ban);
-  });
-
-  // Càng nhiều chứng chỉ thì chạy càng lâu để tốc độ giữ nguyên (5 giây/chứng chỉ)
-  dai.style.setProperty('--thoi-gian', (cacChungChi.length * 5) + 's');
-}
+    // 5 giây cho mỗi chứng chỉ để tốc độ giữ nguyên
+    dai.style.setProperty('--thoi-gian', (cacChungChi.length * 5) + 's');
+});
 
 
 /* ---------- 5. GÓC HỌC TẬP ---------- */
