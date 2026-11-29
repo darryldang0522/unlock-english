@@ -45,7 +45,6 @@ document.querySelectorAll('form.form').forEach((form) => {
       form.reset();
       tb.style.color = '#1F7A45';
       tb.textContent = 'Cảm ơn bạn! Chúng tôi sẽ liên hệ sớm nhất.';
-      setTimeout(() => { window.location.href = 'cam-on.html'; }, 700);
     } catch (loi) {
       tb.style.color = '#B33030';
       tb.textContent = 'Gửi chưa được. Bạn thử lại hoặc nhắn Zalo giúp chúng tôi nhé.';
