@@ -36,7 +36,13 @@
             <a href="index.html#khoa-hoc" class="nav-dd__top">Khóa học</a>
             <div class="nav-dd__menu">
                 <a href="det.html">Duolingo English Test (DET)</a>
-                <a href="toeic.html">Luyện thi TOEIC</a>
+                <div class="nav-sub">
+                            <a href="toeic.html" class="nav-sub__top">Luyện thi TOEIC</a>
+                            <div class="nav-sub__menu">
+                                <a href="toeic.html">Khóa LC (Nghe – Đọc)</a>
+                                <a href="toeic-sw.html">Khóa SW (Nói – Viết)</a>
+                            </div>
+                        </div>
                 <a href="giao-tiep.html">Tiếng Anh giao tiếp</a>
             </div>
         </div>
@@ -57,38 +63,95 @@
               <div class="page-hero__text">
                   <p class="breadcrumb"><a href="index.html">Trang chủ</a> › Blog</p>
                   <h1>Blog <em>mẹo ôn thi</em></h1>
-                  <p>Chia sẻ ngắn gọn, thực tế về luyện thi DET, TOEIC và học tiếng Anh hiệu quả.</p>
+                  <p>Chọn khóa học bạn quan tâm hoặc tìm theo từ khóa, rồi bấm vào bài để đọc.</p>
               </div>
           </div>
       </section>
 
       <section class="section">
-          <div class="container">
-              <div class="blog-grid">
-              <a class="blog-card" href="blog-meo-listening-toeic.html">
-                  <div class="blog-card__icon">🎧</div>
-                  <span class="blog-card__tag">TOEIC</span>
-                  <h3>5 mẹo làm bài Listening TOEIC hiệu quả</h3>
-                  <p>Năm mẹo thực tế giúp bạn làm bài Nghe TOEIC chắc tay hơn: đọc trước câu hỏi, loại trừ đáp án, không "kẹt" ở một câu.</p>
-                  <span class="blog-card__more">Đọc bài viết →</span>
-              </a>
-              <a class="blog-card" href="blog-det-la-gi.html">
-                  <div class="blog-card__icon">🎓</div>
-                  <span class="blog-card__tag">DET</span>
-                  <h3>Duolingo English Test (DET) là gì? Những điều cần biết trước khi thi</h3>
-                  <p>Tổng quan về Duolingo English Test: hình thức thi, thang điểm 10 đến 160, đặc điểm bài thi thích ứng và cách bắt đầu ôn tập.</p>
-                  <span class="blog-card__more">Đọc bài viết →</span>
-              </a>
-              <a class="blog-card" href="blog-hoc-tu-vung.html">
-                  <div class="blog-card__icon">🧠</div>
-                  <span class="blog-card__tag">Mẹo học</span>
-                  <h3>Học từ vựng nhớ lâu: phương pháp lặp lại ngắt quãng</h3>
-                  <p>Cách học từ vựng tiếng Anh nhớ lâu hơn bằng lặp lại ngắt quãng, học theo ngữ cảnh và ôn đúng lúc.</p>
-                  <span class="blog-card__more">Đọc bài viết →</span>
-              </a>
+          <div class="container container--narrow blog-wrap" id="blogWrap">
+              <div class="blog-bar">
+                  <div class="blog-tabs" id="blogTabs" role="tablist" aria-label="Phân loại theo khóa học">
+                      <button class="blog-tab is-active" role="tab" data-tab="det" aria-selected="true">🎓 DET</button>
+                      <button class="blog-tab" role="tab" data-tab="toeic" aria-selected="false">💼 TOEIC</button>
+                      <button class="blog-tab" role="tab" data-tab="giao-tiep" aria-selected="false">💬 Giao tiếp</button>
+                  </div>
+                  <input type="search" id="blogTim" class="blog-tim" placeholder="🔍 Tìm bài viết..." aria-label="Tìm bài viết">
               </div>
+              <p class="blog-khong" id="blogKhong" hidden>Chưa có bài viết phù hợp. Bạn thử từ khóa khác nhé.</p>
+
+              <!-- Danh sách bài tự tạo từ file blog-data.js. Bạn KHÔNG cần sửa gì ở trang này. -->
+              <div class="blog-panel is-active" id="panel-det" data-ten="DET"></div>
+              <div class="blog-panel" id="panel-toeic" data-ten="TOEIC"></div>
+              <div class="blog-panel" id="panel-giao-tiep" data-ten="Giao tiếp"></div>
           </div>
       </section>
+
+      <script src="blog-data.js"></script>
+      <script>
+      (function () {
+        var wrap = document.getElementById('blogWrap');
+        var tabs = document.querySelectorAll('.blog-tab');
+        var tim = document.getElementById('blogTim');
+        var khong = document.getElementById('blogKhong');
+        var MAX = 8;
+        var ds = (window.BLOG_BAI || []).filter(function (x) { return x.file && x.tieude && x.tieude.charAt(0) !== '['; })
+          .sort(function (a, b) { return (b.ngay || '').localeCompare(a.ngay || ''); });
+
+        function bo(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+
+        /* 1. Vẽ danh sách bài vào từng mục (tối đa 8 bài mỗi mục) */
+        ['det', 'toeic', 'giao-tiep'].forEach(function (k) {
+          var p = document.getElementById('panel-' + k);
+          var list = ds.filter(function (x) { return x.muc === k; }).slice(0, MAX);
+          var h = document.createElement('div'); h.className = 'blog-panel__dau';
+          h.innerHTML = '<h2></h2><span class="blog-panel__dem"></span>';
+          h.querySelector('h2').textContent = (k === 'det' ? '🎓 ' : k === 'toeic' ? '💼 ' : '💬 ') + 'Bài viết ' + p.dataset.ten;
+          h.querySelector('.blog-panel__dem').textContent = list.length ? list.length + ' bài' : 'Sắp có bài viết';
+          p.appendChild(h);
+          list.forEach(function (x) {
+            var a = document.createElement('a'); a.className = 'bai-link'; a.href = x.file;
+            a.dataset.tim = bo(x.tieude + ' ' + (x.tom || '') + ' ' + (x.tukhoa || ''));
+            var ic = document.createElement('span'); ic.className = 'bai-link__icon'; ic.textContent = x.icon || '📘';
+            var tag = document.createElement('span'); tag.className = 'bai__tag'; tag.textContent = p.dataset.ten;
+            var ti = document.createElement('span'); ti.className = 'bai-link__tieude'; ti.textContent = x.tieude;
+            var top = document.createElement('span'); top.className = 'bai-link__top'; top.appendChild(ic); top.appendChild(tag);
+            a.appendChild(top); a.appendChild(ti);
+            if (x.tom) { var m = document.createElement('small'); m.textContent = x.tom; a.appendChild(m); }
+            var meta = document.createElement('span'); meta.className = 'bai-link__duoi';
+            meta.innerHTML = '<span class="bai__meta"></span><span class="bai-link__go">→</span>';
+            meta.firstChild.textContent = 'Đọc ' + x.phut + ' phút';
+            a.appendChild(meta); p.appendChild(a);
+          });
+          var t = document.querySelector('.blog-tab[data-tab="' + k + '"]'); t.textContent += ' (' + list.length + ')';
+        });
+
+        /* 2. Chuyển mục */
+        function bat(ten) {
+          var co = false; tabs.forEach(function (t) { if (t.dataset.tab === ten) co = true; });
+          if (!co) ten = 'det';
+          tabs.forEach(function (t) {
+            var on = t.dataset.tab === ten; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.blog-panel').forEach(function (p) { p.classList.toggle('is-active', p.id === 'panel-' + ten); });
+        }
+        function locTim() {
+          var q = bo(tim.value.trim()), all = wrap.querySelectorAll('.bai-link'), co = 0;
+          if (q.length < 2) { wrap.classList.remove('blog--tim'); all.forEach(function (b) { b.classList.remove('bai--an'); }); khong.hidden = true; return; }
+          wrap.classList.add('blog--tim');
+          all.forEach(function (b) { var ok = b.dataset.tim.indexOf(q) > -1; b.classList.toggle('bai--an', !ok); if (ok) co++; });
+          khong.hidden = co > 0;
+        }
+        tabs.forEach(function (t) {
+          t.addEventListener('click', function () {
+            tim.value = ''; locTim(); bat(t.dataset.tab);
+            if (history.replaceState) history.replaceState(null, '', '#' + t.dataset.tab);
+          });
+        });
+        bat((location.hash || '').replace('#', ''));
+        tim.addEventListener('input', locTim);
+      })();
+      </script>
 
   </main>
 
@@ -107,7 +170,8 @@
       <div>
         <h4>Liên kết</h4>
         <p><a href="det.html">Khóa DET</a></p>
-        <p><a href="toeic.html">Khóa TOEIC</a></p>
+        <p><a href="toeic.html">Khóa TOEIC LC</a></p>
+                <p><a href="toeic-sw.html">Khóa TOEIC SW</a></p>
         <p><a href="giao-tiep.html">Khóa Giao tiếp</a></p>
         <p><a href="hoc-tap.html">Góc học tập</a></p>
         <p><a href="hoi-dap.html">Hỏi đáp</a></p>

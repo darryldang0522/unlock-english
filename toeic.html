@@ -36,46 +36,60 @@
                     <a href="index.html#khoa-hoc" class="nav-dd__top active">Khóa học</a>
                     <div class="nav-dd__menu">
                         <a href="det.html">Duolingo English Test (DET)</a>
-                        <a href="toeic.html" class="active">Luyện thi TOEIC</a>
+                        <div class="nav-sub">
+                            <a href="toeic.html" class="nav-sub__top active">Luyện thi TOEIC</a>
+                            <div class="nav-sub__menu">
+                                <a href="toeic.html" class="active">Khóa LC (Nghe – Đọc)</a>
+                                <a href="toeic-sw.html">Khóa SW (Nói – Viết)</a>
+                            </div>
+                        </div>
                         <a href="giao-tiep.html">Tiếng Anh giao tiếp</a>
                     </div>
                 </div>
                 <a href="hoc-tap.html">Góc học tập</a>
                 <a href="hoi-dap.html">Hỏi đáp</a>
                 <a href="blog.html">Blog</a>
-                <a href="gioi-thieu.html">Giới thiệu</a>
+                <div class="nav-dd">
+                    <a href="gioi-thieu.html" class="nav-dd__top">Giới thiệu</a>
+                    <div class="nav-dd__menu">
+                        <a href="gioi-thieu.html">Về Unlock English</a>
+                        <a href="tuyen-dung.html">Tuyển dụng</a>
+                    </div>
+                </div>
                 <a href="lien-he.html">Liên hệ</a>
                 <a href="#dang-ky" class="btn btn--small">Đăng ký tư vấn</a>
             </nav>
         </div>
     </header>
 
-    <main id="top">
+    <main id="top" class="trang-khoa">
 
-        <section class="page-hero">
-            <div class="container page-hero__inner">
-                <div class="page-hero__text">
-                    <p class="breadcrumb"><a href="index.html">Trang chủ</a> › Khóa TOEIC</p>
-                    <h1>Luyện thi <em>TOEIC</em> để đi làm và thăng tiến</h1>
-                    <p>Nắm vững 7 Part, học từ vựng công sở và luyện đề trong thời gian thật để nâng điểm hiệu quả.</p>
+        <!-- ===== BANNER KHÓA TOEIC LC (nền tím) ===== -->
+                <!-- ===== BANNER ===== -->
+        <section class="page-hero kb-tim">
+            <div class="container kb__inner">
+                <div class="kb__text">
+                    <p class="breadcrumb"><a href="index.html">Trang chủ</a> › Khóa TOEIC LC</p>
+                    <h1>Khóa học TOEIC LC (Nghe – Đọc)</h1>
+                    <p class="kb__mota">Luyện thi TOEIC phần Nghe – Đọc theo mục tiêu điểm: nắm chắc 7 Part, kỹ thuật làm bài và thi thử theo thời gian thực.</p>
+                    <p class="kb__sao">
+                        <span class="kb__diem">[5.0]</span>
+                        <span class="kb__stars" aria-hidden="true">★★★★★</span>
+                        <span class="kb__dem">| [125] học viên</span>
+                    </p>
                     <div class="hero__actions">
-                        <a href="#dang-ky" class="btn">Đăng ký tư vấn</a>
-                        <a href="#chuong-trinh" class="btn btn--outline">Xem nội dung khóa học</a>
+                        <a href="#lo-trinh" class="btn">Xây lộ trình của bạn</a>
+                        <a href="#dang-ky" class="btn btn--outline">Nhận tư vấn miễn phí</a>
                     </div>
                 </div>
-                <div class="page-hero__card">
-                    <h3>Về bài thi TOEIC</h3>
-                    <ul class="facts">
-                        <li><span>📝</span><div><small>Bài thi</small><strong>Listening &amp; Reading</strong></div></li>
-                        <li><span>❓</span><div><small>Số câu hỏi</small><strong>200 câu trắc nghiệm</strong></div></li>
-                        <li><span>⏱</span><div><small>Thời gian</small><strong>Khoảng 2 giờ</strong></div></li>
-                        <li><span>📊</span><div><small>Thang điểm</small><strong>10–990</strong></div></li>
-                    </ul>
+                <div class="kb__anh">
+                    <span class="kb__anh-ph">[Ảnh lớp học / giáo viên]</span>
+                    <img src="images/lop-hoc-toeic.jpg" alt="Lớp học TOEIC LC tại Unlock English" width="800" height="560" onerror="this.remove()">
                 </div>
             </div>
         </section>
 
-        <section class="section">
+<section class="section">
             <div class="container">
                 <div class="section__head">
                     <h2>Khóa học dành cho ai?</h2>
@@ -102,158 +116,216 @@
             </div>
         </section>
 
-        <section class="section section--tint">
-            <div class="container">
-                <div class="section__head">
-                    <h2>Bạn sẽ đạt được gì?</h2>
-                    <p>Mục tiêu cụ thể sau khi hoàn thành khóa học.</p>
-                </div>
-                <ul class="outcomes">
-                    <li class="out">Hiểu rõ 7 Part và dạng câu hỏi trong từng Part</li>
-                    <li class="out">Mở rộng vốn từ vựng và ngữ pháp theo chủ đề công sở</li>
-                    <li class="out">Luyện kỹ thuật nghe và đọc nhanh để kịp thời gian</li>
-                    <li class="out">Làm quen áp lực thi thật qua các bộ đề trọn thời lượng</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="section" id="chuong-trinh">
+        <!-- ===== LỘ TRÌNH THEO NHU CẦU ===== -->
+        <section class="section section--tint lt" id="lo-trinh">
             <div class="container container--narrow">
                 <div class="section__head">
-                    <h2>Nội dung chương trình</h2>
-                    <p>[Điều chỉnh lộ trình bên dưới cho đúng với chương trình thực tế của bạn]</p>
+                    <h2>Xây dựng lộ trình theo nhu cầu</h2>
+                    <p>Chọn trình độ hiện tại và mục tiêu, chúng tôi gợi ý các khóa học bạn cần học.</p>
                 </div>
-                <details class="curr" open>
-                    <summary><span class="curr__tag">Tuần 1</span>Đánh giá đầu vào và chiến lược chung</summary>
-                    <ul class="list"><li>Test đầu vào xác định điểm xuất phát và mục tiêu</li><li>Giới thiệu cấu trúc 7 Part, cách phân bổ thời gian</li><li>Phương pháp học từ vựng theo chủ đề</li></ul>
-                </details>
-                <details class="curr">
-                    <summary><span class="curr__tag">Tuần 2</span>Listening Part 1–2</summary>
-                    <ul class="list"><li>Part 1: Mô tả tranh</li><li>Part 2: Hỏi đáp ngắn</li><li>Bẫy thường gặp và kỹ thuật loại trừ</li></ul>
-                </details>
-                <details class="curr">
-                    <summary><span class="curr__tag">Tuần 3</span>Listening Part 3–4</summary>
-                    <ul class="list"><li>Part 3: Hội thoại</li><li>Part 4: Bài nói ngắn</li><li>Kỹ thuật đọc trước câu hỏi, nắm ý chính khi nghe</li></ul>
-                </details>
-                <details class="curr">
-                    <summary><span class="curr__tag">Tuần 4</span>Reading Part 5–6</summary>
-                    <ul class="list"><li>Part 5: Hoàn thành câu (ngữ pháp, từ vựng)</li><li>Part 6: Hoàn thành đoạn văn</li><li>Các điểm ngữ pháp trọng tâm</li></ul>
-                </details>
-                <details class="curr">
-                    <summary><span class="curr__tag">Tuần 5</span>Reading Part 7</summary>
-                    <ul class="list"><li>Đọc hiểu đoạn đơn, đoạn kép, đoạn ba</li><li>Kỹ năng đọc lướt và tìm thông tin</li><li>Quản lý thời gian cho phần dài nhất</li></ul>
-                </details>
-                <details class="curr">
-                    <summary><span class="curr__tag">Tuần 6</span>Thi thử trọn đề và tổng ôn</summary>
-                    <ul class="list"><li>Thi thử toàn bộ đề trong thời gian thật</li><li>Phân tích từng câu sai</li><li>Kế hoạch ôn tập cuối trước ngày thi</li></ul>
-                </details>
+                <div id="ltGoc"></div>
             </div>
         </section>
+        <script>
+        /* Nội dung lộ trình & chương trình: sửa chữ ở đây (mỗi mức có: ten, nhan, vao, dat, thang, goals; tuan = nội dung từng tuần; mac = thông tin mặc định) */
+        window.LT_CFG = {
+  "khoaForm": "TOEIC",
+  "dauNgoac": true,
+  "moTa1": "Chọn mức điểm TOEIC Nghe – Đọc gần nhất với năng lực hiện tại của bạn.",
+  "moTa2": "Chọn mức điểm TOEIC Nghe – Đọc bạn muốn đạt được.",
+  "levels": [
+    {
+      "ten": "Mất gốc",
+      "vao": "Chưa thi TOEIC hoặc điểm dưới 250, cần học lại từ đầu.",
+      "goals": []
+    },
+    {
+      "ten": "Foundation",
+      "vao": "Điểm khoảng 250 – 545, nắm được ngữ pháp và từ vựng cơ bản.",
+      "nhan": "dưới 550",
+      "thang": 2,
+      "goals": [
+        "Làm quen 7 Part của bài thi",
+        "Xây nền từ vựng và ngữ pháp",
+        "Nghe hiểu các đoạn hội thoại ngắn"
+      ],
+      "dat": "Đạt mức dưới 550"
+    },
+    {
+      "ten": "550+",
+      "vao": "Điểm khoảng 550 – 645, làm được Part dễ nhưng còn sai nhiều ở Part khó.",
+      "nhan": "550 – 645",
+      "thang": 2,
+      "goals": [
+        "Nắm chắc Part 1–4 và Part 5–6",
+        "Hình thành thói quen làm bài đúng thời gian",
+        "Đạt mốc 550+"
+      ],
+      "dat": "Đạt mức 550 – 645"
+    },
+    {
+      "ten": "650+",
+      "vao": "Điểm khoảng 650 – 745, cần tăng tốc độ đọc và độ chính xác.",
+      "nhan": "650 – 745",
+      "thang": 2,
+      "goals": [
+        "Nghe bắt ý nhanh hơn",
+        "Đọc nhanh Part 7",
+        "Xử lý bẫy thường gặp để đạt 650+"
+      ],
+      "dat": "Đạt mức 650 – 745"
+    },
+    {
+      "ten": "750+",
+      "vao": "Điểm khoảng 750 – 845, muốn xử lý tốt các câu khó.",
+      "nhan": "750 – 845",
+      "thang": 2,
+      "goals": [
+        "Tăng tốc độ làm bài",
+        "Nâng độ chính xác ở câu khó",
+        "Từ vựng công sở nâng cao"
+      ],
+      "dat": "Đạt mức 750 – 845"
+    },
+    {
+      "ten": "850+",
+      "vao": "Điểm từ 850 trở lên.",
+      "nhan": "850 trở lên",
+      "thang": 2,
+      "goals": [
+        "Luyện chuyên sâu câu khó",
+        "Thi thử trọn đề",
+        "Sửa lỗi cá nhân"
+      ],
+      "dat": "Đạt mức 850 trở lên"
+    }
+  ],
+  "bang": {
+    "tieude": "Quy đổi điểm TOEIC Nghe – Đọc (tham khảo)",
+    "cot": [
+      "Trình độ",
+      "Điểm Nghe – Đọc",
+      "CEFR"
+    ],
+    "hang": [
+      [
+        "Mất gốc",
+        "dưới 250",
+        "A1 – A2"
+      ],
+      [
+        "Foundation",
+        "250 – 545",
+        "A2"
+      ],
+      [
+        "550+",
+        "550 – 645",
+        "B1"
+      ],
+      [
+        "650+",
+        "650 – 745",
+        "B1"
+      ],
+      [
+        "750+",
+        "750 – 845",
+        "B1 – B2"
+      ],
+      [
+        "850+",
+        "850 – 990",
+        "B2 – C1"
+      ]
+    ],
+    "ghichu": "Bảng chỉ mang tính tham khảo, mức quy đổi sang CEFR có thể khác nhau tùy nguồn."
+  },
+  "mac": {
+    "gio": "[2 giờ / buổi]",
+    "tuan": "[8 tuần]",
+    "siso": "[13 học viên]",
+    "hocPhi": "[Học phí]"
+  },
+  "tuan": [
+    {
+      "ten": "Đánh giá đầu vào và chiến lược chung",
+      "mota": "Test đầu vào xác định điểm xuất phát và mục tiêu · Giới thiệu cấu trúc 7 Part, cách phân bổ thời gian · Phương pháp học từ vựng theo chủ đề"
+    },
+    {
+      "ten": "Listening Part 1–2",
+      "mota": "Part 1: Mô tả tranh · Part 2: Hỏi đáp ngắn · Bẫy thường gặp và kỹ thuật loại trừ"
+    },
+    {
+      "ten": "Listening Part 3–4",
+      "mota": "Part 3: Hội thoại · Part 4: Bài nói ngắn · Kỹ thuật đọc trước câu hỏi, nắm ý chính khi nghe"
+    },
+    {
+      "ten": "Reading Part 5–6",
+      "mota": "Part 5: Hoàn thành câu (ngữ pháp, từ vựng) · Part 6: Hoàn thành đoạn văn · Các điểm ngữ pháp trọng tâm"
+    },
+    {
+      "ten": "Reading Part 7",
+      "mota": "Đọc hiểu đoạn đơn, đoạn kép, đoạn ba · Kỹ năng đọc lướt và tìm thông tin · Quản lý thời gian cho phần dài nhất"
+    },
+    {
+      "ten": "Thi thử trọn đề và tổng ôn",
+      "mota": "Thi thử toàn bộ đề trong thời gian thật · Phân tích từng câu sai · Kế hoạch ôn tập cuối trước ngày thi"
+    }
+  ],
+  "quyenloi": [
+    "[Video bài giảng theo từng Part]",
+    "[Bộ từ vựng và ngữ pháp trọng tâm]",
+    "[Đề luyện tập và thi thử trọn bộ]",
+    "[Chữa đề chi tiết]",
+    "[Quyền truy cập khóa học trong ... tháng]"
+  ]
+};
+        </script>
 
-        <section class="section section--tint">
-            <div class="container">
-                <div class="section__head">
-                    <h2>Học phí &amp; quyền lợi</h2>
-                </div>
-                <div class="price">
-                    <div class="price__left">
-                        <span class="badge">Khóa TOEIC</span>
-                        <div class="price__amount">[Học phí]</div>
-                        <p>[Số buổi / thời lượng khóa học]</p>
-                    </div>
-                    <div class="price__right">
-                        <h4>Bạn nhận được:</h4>
-                        <ul class="list"><li>[Video bài giảng theo từng Part]</li><li>[Bộ từ vựng và ngữ pháp trọng tâm]</li><li>[Đề luyện tập và thi thử trọn bộ]</li><li>[Chữa đề chi tiết]</li><li>[Quyền truy cập khóa học trong ... tháng]</li></ul>
-                        <a href="#dang-ky" class="btn btn--full">Đăng ký khóa TOEIC</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <div class="section__head">
-                    <h2>Khóa học khác</h2>
-                </div>
-                <div class="grid grid--2">
-                    <a href="det.html" class="mini mini--det">
-                        <div class="mini__icon">🎓</div>
-                        <div><strong>Luyện thi DET</strong><p>Chứng chỉ cho du học và xét tuyển</p></div>
-                        <span class="mini__arrow">→</span>
-                    </a>
-                    <a href="giao-tiep.html" class="mini mini--gt">
-                        <div class="mini__icon">💬</div>
-                        <div><strong>Tiếng Anh giao tiếp</strong><p>Nói tự nhiên, phản xạ nhanh</p></div>
-                        <span class="mini__arrow">→</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="hoi-dap">
+        <!-- ===== CHƯƠNG TRÌNH HỌC CHI TIẾT ===== -->
+        <section class="section ct" id="chuong-trinh" hidden>
             <div class="container container--narrow">
                 <div class="section__head">
-                    <h2>Câu hỏi thường gặp</h2>
+                    <h2>Chương trình học chi tiết</h2>
+                    <p>Chọn từng khóa trong lộ trình của bạn để xem học những gì.</p>
                 </div>
-                <details class="faq">
-                    <summary>Khóa học này có luyện TOEIC Speaking &amp; Writing không?</summary>
-                    <p>[Điền thông tin của bạn. Nội dung khóa trên trang này tập trung vào bài thi Listening &amp; Reading.]</p>
-                </details>
-                <details class="faq">
-                    <summary>Tôi nên đặt mục tiêu bao nhiêu điểm?</summary>
-                    <p>Tùy vào yêu cầu của trường hoặc công ty. Chúng tôi sẽ tư vấn mục tiêu phù hợp sau bài test đầu vào.</p>
-                </details>
-                <details class="faq">
-                    <summary>Học phí đã gồm lệ phí thi TOEIC chưa?</summary>
-                    <p>[Điền thông tin của bạn. Thông thường lệ phí thi được thu riêng bởi đơn vị tổ chức thi chính thức.]</p>
-                </details>
-                <details class="faq">
-                    <summary>Có đề thi thử không?</summary>
-                    <p>Có, khóa học gồm các bộ đề thi thử để bạn làm quen với áp lực thời gian thật. [Điều chỉnh số lượng đề cho đúng thực tế]</p>
-                </details>
+                <div id="ctGoc"></div>
             </div>
         </section>
 
-        <section class="cta" id="dang-ky">
-            <div class="container cta__inner">
-                <div class="cta__text">
-                    <h2>Đăng ký nhận tư vấn miễn phí</h2>
-                    <p>Để lại thông tin, chúng tôi sẽ liên hệ để tư vấn lộ trình phù hợp cho bạn.</p>
-                </div>
-                <!-- Form này chỉ là giao diện. Cần gắn dịch vụ nhận dữ liệu (Google Forms, Formspree…) để hoạt động -->
+        <!-- ===== NHẬN TƯ VẤN (liên kết với lộ trình đã chọn) ===== -->
+        <section class="tv" id="dang-ky">
+            <div class="container tv__inner">
+                <div class="tv__tomtat" id="tvTomTat"></div>
                 <form class="form" action="#" method="post">
-                    <label>
-                        Họ và tên
-                        <input type="text" name="ten" placeholder="Nguyễn Văn A" required>
-                    </label>
-                    <label>
-                        Số điện thoại / Zalo
-                        <input type="tel" name="sdt" placeholder="09xx xxx xxx" required
-                               pattern="^(0|\+84)[0-9 .\-]{8,13}$" title="Ví dụ: 0912 345 678">
-                    </label>
-                    <label>
-                        Khóa học quan tâm
-                        <select name="khoa">
-                            <option>DET</option>
-                            <option>TOEIC</option>
-                            <option>Giao tiếp</option>
-                            <option selected>Chưa biết, cần tư vấn</option>
-                        </select>
-                    </label>
-                    <label>
-                        Email (không bắt buộc)
+                    <h2>Nhận tư vấn miễn phí</h2>
+                    <p class="tv__sub">Đổi lựa chọn ở đây thì lộ trình phía trên cũng đổi theo.</p>
+                    <input type="hidden" name="khoa" id="tvKhoa" value="TOEIC LC">
+                    <input type="hidden" name="trinh_do" id="tvTrinhDo">
+                    <input type="hidden" name="muc_tieu_dau_ra" id="tvMucTieu">
+                    <input type="hidden" name="lo_trinh" id="tvLoTrinh">
+                    <input type="hidden" name="muctieu" id="tvGhiChu">
+                    <div class="tv__hang">
+                        <label>Họ và tên
+                            <input type="text" name="ten" placeholder="Nguyễn Văn A" required>
+                        </label>
+                        <label>Số điện thoại / Zalo
+                            <input type="tel" name="sdt" placeholder="09xx xxx xxx" required pattern="^(0|\+84)[0-9 .\-]{8,13}$" title="Ví dụ: 0912 345 678">
+                        </label>
+                    </div>
+                    <label style="margin-top:14px">Email (không bắt buộc)
                         <input type="email" name="email" placeholder="ten@gmail.com">
                     </label>
-                    <label>
-                        Mục tiêu của bạn
-                        <select name="muctieu">
-                            <option>Du học / xét tuyển</option>
-                            <option>Xin việc / thăng tiến</option>
-                            <option>Giao tiếp hằng ngày</option>
-                            <option>Khác</option>
-                        </select>
-                    </label>
-
+                    <div class="tv__nhomten">Trình độ hiện tại</div>
+                    <div class="tv__chips" id="tvVao"></div>
+                    <div class="tv__nhomten">Mục tiêu đầu ra</div>
+                    <div class="tv__chips" id="tvRa"></div>
+                    <div class="tv__nhomten">Hình thức mong muốn</div>
+                    <div class="tv__hinhthuc">
+                        <label><input type="radio" name="hinh_thuc" value="Online" checked>Online</label>
+                        <label><input type="radio" name="hinh_thuc" value="Offline">Offline</label>
+                    </div>
                     <label class="dong-y">
                         <input type="checkbox" name="dongy" required>
                         <span>Tôi đồng ý để Unlock English liên hệ tư vấn qua thông tin tôi cung cấp, theo <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span>
@@ -263,7 +335,8 @@
                 </form>
             </div>
         </section>
-
+        <script src="lo-trinh.js"></script>
+    
     </main>
 
     <footer class="footer">
@@ -281,12 +354,14 @@
             <div>
                 <h4>Liên kết</h4>
                 <p><a href="det.html">Khóa DET</a></p>
-                <p><a href="toeic.html">Khóa TOEIC</a></p>
+                <p><a href="toeic.html">Khóa TOEIC LC</a></p>
+                <p><a href="toeic-sw.html">Khóa TOEIC SW</a></p>
                 <p><a href="giao-tiep.html">Khóa Giao tiếp</a></p>
                 <p><a href="hoc-tap.html">Góc học tập</a></p>
                 <p><a href="hoi-dap.html">Hỏi đáp</a></p>
                 <p><a href="blog.html">Blog</a></p>
                 <p><a href="gioi-thieu.html">Giới thiệu</a></p>
+                <p><a href="tuyen-dung.html">Tuyển dụng</a></p>
                 <p><a href="lien-he.html">Liên hệ</a></p>
                 <p><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></p>
             </div>
@@ -301,7 +376,7 @@
     <div class="fab" id="lien-he-nhanh">
         <div class="fab-bub">Cần tư vấn <b>khóa học</b>? Chat với mình nhé!</div>
         <a class="fab-owl" href="https://zalo.me/0769818188" target="_blank" rel="noopener" aria-label="Linh vật cú tím - nhắn Zalo tư vấn">
-            <img src="images/linh-vat.png" alt="Linh vật cú tím cầm micro">
+            <img loading="lazy" decoding="async" width="150" height="143" src="images/linh-vat.png" alt="Linh vật cú tím cầm micro">
         </a>
         <div class="fab-btns">
             <a class="fab-btn fab-call" href="tel:0769818188">
@@ -318,5 +393,6 @@
     <a href="#top" class="to-top" id="toTop" aria-label="Lên đầu trang">↑</a>
     <script src="script.js"></script>
     <script src="form-gui.js"></script>
+<script src="tracking.js"></script>
 </body>
 </html>

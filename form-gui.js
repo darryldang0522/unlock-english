@@ -35,6 +35,12 @@ document.querySelectorAll('form.form').forEach((form) => {
 
     const du = new URLSearchParams(new FormData(form));
     du.append('trang', document.title);          // biết khách gửi từ trang nào
+    // Nguồn quảng cáo (nếu khách đến từ link có utm_...): gửi kèm để biết khách từ đâu
+    try {
+      const nguon = JSON.parse(sessionStorage.getItem('nguon_qc') || '{}');
+      Object.keys(nguon).forEach((k) => du.append(k, nguon[k]));
+      du.append('nguon', Object.keys(nguon).map((k) => k + '=' + nguon[k]).join(' | '));
+    } catch (loi) {}
 
     nut.disabled = true;
     nut.textContent = 'Đang gửi...';
@@ -45,7 +51,7 @@ document.querySelectorAll('form.form').forEach((form) => {
       form.reset();
       tb.style.color = '#1F7A45';
       tb.textContent = 'Cảm ơn bạn! Chúng tôi sẽ liên hệ sớm nhất.';
-      setTimeout(() => { window.location.href = 'cam-on.html'; }, 700);
+      setTimeout(() => { window.location.href = form.dataset.chuyen || 'cam-on.html'; }, 700);
     } catch (loi) {
       tb.style.color = '#B33030';
       tb.textContent = 'Gửi chưa được. Bạn thử lại hoặc nhắn Zalo giúp chúng tôi nhé.';
